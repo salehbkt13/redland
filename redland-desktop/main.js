@@ -7,6 +7,9 @@ const fs = require('fs');
 const SITES = ['https://redland.wuaze.com/', 'http://redlandsmp.ir/', 'https://redlandsmp.ir/'];
 const ORIGINS = SITES.map(u => new URL(u).origin);
 const LOCAL = path.join(__dirname, 'site', 'index.html');
+const readSafe = f => { try { return fs.readFileSync(path.join(__dirname, f), 'utf8'); } catch (e) { return ''; } };
+const APP_CSS = readSafe('app-mode.css');
+const APP_JS = readSafe('app-mode.js');
 
 app.setAppUserModelId('ir.redlandsmp.app');
 
@@ -76,6 +79,14 @@ function createWindow() {
     poll();
   });
 
+  // ظاهر و رفتار مخصوص اپ (بدون صفحه‌ی خوش‌آمد و موسیقی، انیمیشن‌ها و ...)
+  win.webContents.on('dom-ready', () => {
+    const u = win.webContents.getURL();
+    if (!isOurs(u) || u.includes('offline.html') || u.includes('splash.html')) return;
+    if (APP_CSS) win.webContents.insertCSS(APP_CSS).catch(() => {});
+    if (APP_JS) win.webContents.executeJavaScript(APP_JS).catch(() => {});
+  });
+
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (isOurs(url)) return { action: 'allow' };
     openExternal(url); return { action: 'deny' };
@@ -86,6 +97,9 @@ function createWindow() {
   win.webContents.on('before-input-event', (e, i) => {
     if (i.type !== 'keyDown') return;
     if (i.key === 'F5' || (i.control && i.key.toLowerCase() === 'r')) { win.webContents.reload(); e.preventDefault(); }
+    if (i.control && (i.key === '=' || i.key === '+')) { win.webContents.setZoomLevel(Math.min(win.webContents.getZoomLevel() + 0.5, 3)); e.preventDefault(); }
+    if (i.control && i.key === '-') { win.webContents.setZoomLevel(Math.max(win.webContents.getZoomLevel() - 0.5, -3)); e.preventDefault(); }
+    if (i.control && i.key === '0') { win.webContents.setZoomLevel(0); e.preventDefault(); }
     if (i.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); }
   });
 

@@ -1,0 +1,48 @@
+/* REDLAND SMP — ظاهر مخصوص اپ ویندوز (فقط داخل اپ اعمال می‌شود) */
+#welcome{display:none!important}
+
+html.rl-app{scroll-behavior:smooth}
+html.rl-app ::selection{background:#ff7a1a;color:#1b0a02}
+html.rl-app ::-webkit-scrollbar{width:10px;height:10px}
+html.rl-app ::-webkit-scrollbar-track{background:#0a0b10}
+html.rl-app ::-webkit-scrollbar-thumb{background:linear-gradient(#ff9a3c,#ff4d2e);border-radius:10px;border:2px solid #0a0b10}
+html.rl-app img{-webkit-user-drag:none}
+
+/* نور متحرک پس‌زمینه */
+html.rl-app body::after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:1;opacity:.32;mix-blend-mode:screen;
+ background:radial-gradient(40% 35% at 20% 25%,rgba(255,110,30,.55),transparent 70%),radial-gradient(35% 30% at 80% 70%,rgba(255,40,80,.45),transparent 70%),radial-gradient(30% 30% at 60% 15%,rgba(255,190,80,.25),transparent 70%);
+ animation:rlAurora 22s ease-in-out infinite alternate}
+@keyframes rlAurora{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(4%,3%,0) scale(1.12)}}
+
+/* ورود نرم صفحه */
+html.rl-app header{animation:rlDown .55s cubic-bezier(.2,.8,.2,1) both}
+html.rl-app main>section{animation:rlUp .7s cubic-bezier(.2,.8,.2,1) both}
+html.rl-app main>section:nth-of-type(2){animation-delay:.06s}
+html.rl-app main>section:nth-of-type(3){animation-delay:.12s}
+html.rl-app main>section:nth-of-type(n+4){animation-delay:.18s}
+@keyframes rlUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes rlDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+
+/* دکمه‌ها و کارت‌ها */
+html.rl-app .btn{transition:transform .18s,box-shadow .25s,border-color .25s,filter .2s}
+html.rl-app .btn:active{transform:scale(.96)!important}
+html.rl-app .btn.primary{position:relative;overflow:hidden}
+html.rl-app .btn.primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:rlShine 4.5s ease-in-out infinite}
+@keyframes rlShine{0%,70%{left:-60%}100%{left:140%}}
+html.rl-app .rank,html.rl-app .feature,html.rl-app .command,html.rl-app .social{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+
+/* پنجره‌ها */
+html.rl-app .overlay.open .dialog{animation:rlPop .32s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes rlPop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+
+/* فرم‌ها */
+html.rl-app input:focus,html.rl-app textarea:focus,html.rl-app select:focus{outline:none;border-color:#ff7a1a!important;box-shadow:0 0 0 3px rgba(255,122,26,.22)!important}
+html.rl-app .pw-wrap{position:relative;display:block}
+html.rl-app .pw-wrap>input{width:100%;padding-inline-end:46px;box-sizing:border-box}
+html.rl-app .pw-eye{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:#c9b8be;font-size:16px;cursor:pointer;line-height:1}
+html.rl-app .pw-eye:hover{background:rgba(255,255,255,.08);color:#fff}
+
+/* پیام‌ها */
+html.rl-app .toast{transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+
+@media (prefers-reduced-motion:reduce){html.rl-app *,html.rl-app *::before,html.rl-app *::after{animation:none!important}}

@@ -1,7 +1,7 @@
 {
   "name": "redland-smp",
   "productName": "REDLAND SMP",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "اپ رسمی REDLAND SMP",
   "author": "REDLAND SMP",
   "main": "main.js",
@@ -20,6 +20,8 @@
       "main.js",
       "offline.html",
       "splash.html",
+      "app-mode.css",
+      "app-mode.js",
       "icon.ico",
       "icon.png",
       "site/**/*"
