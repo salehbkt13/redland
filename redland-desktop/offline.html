@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>REDLAND SMP</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#090609;color:#fff3f5;font-family:Tahoma,sans-serif;text-align:center}
+.b{padding:30px}h1{font-size:22px}p{color:#c0aab1;font-size:14px}button{margin-top:14px;padding:11px 22px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff9a3c,#ff4d2e);color:#1b0a02;font-weight:900;font-size:14px;cursor:pointer}</style></head>
+<body><div class="b"><div style="font-size:50px">📡</div><h1>اتصال به اینترنت برقرار نیست</h1><p>به‌محض وصل شدن اینترنت خودکار وصل می‌شوم.</p><button onclick="go()">تلاش دوباره</button></div>
+<script>
+var u=new URLSearchParams(location.search).get('u')||'https://redlandsmp.ir/';
+function go(){location.href=u}
+setInterval(function(){fetch(u,{mode:'no-cors',cache:'no-store'}).then(go).catch(function(){})},5000);
+</script></body></html>
